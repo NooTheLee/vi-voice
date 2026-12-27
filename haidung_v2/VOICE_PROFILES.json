@@ -1,0 +1,328 @@
+{
+  "schema_version": "2.0.0",
+  "speaker_id": "Hải Đăng",
+  "engine": "VieNeu-TTS-v3-Turbo",
+  "note": "All profiles preserve the locked Hải Đăng 192-d speaker embedding. Rather than passing the deprecated/ignored `style` SDK argument, profiles actuate genuine capabilities verified on checkpoint 61b85e3d: trained backbone style tokens (16=tu_nhien, 17=tin_tuc, 18=doc_truyen), sampling configuration, semantic chunk length, silence-aware adaptive pause curves, optional self-conditioned prosodic reference codes, and conservative mastering EQ/dynamics.",
+  "profiles": {
+    "storytelling": {
+      "description": "Natural, warm, expressive Vietnamese storytelling with fluid clause continuity and dynamic pacing.",
+      "backbone_style_token_id": 18,
+      "backbone_style_name": "doc_truyen",
+      "use_ref_codes": true,
+      "prosodic_ref_key": "canonical",
+      "sampling": {
+        "temperature": 0.80,
+        "top_k": 28,
+        "top_p": 0.94,
+        "repetition_penalty": 1.18,
+        "repetition_window": 64
+      },
+      "chunking": {
+        "target_chars": 155,
+        "max_chars": 215,
+        "min_chars": 18,
+        "merge_short_hooks": false
+      },
+      "pauses_ms": {
+        "phrase": 95,
+        "clause": 180,
+        "sentence": 310,
+        "dramatic_reveal": 480,
+        "paragraph": 620,
+        "explicit_pause": 440
+      },
+      "mastering": {
+        "preset": "warm_narrative",
+        "hpf_hz": 72.0,
+        "warmth_db": 0.9,
+        "presence_db": 0.7,
+        "deess_threshold_dbfs": -25.0,
+        "deess_max_cut_db": 2.2,
+        "comp_ratio": 1.75,
+        "comp_threshold_dbfs": -23.0,
+        "target_lufs": -16.0,
+        "true_peak_ceiling_dbtp": -1.5
+      }
+    },
+    "conversational": {
+      "description": "Friendly, natural, relaxed conversational speech with bright question intonation and crisp rhythm.",
+      "backbone_style_token_id": 16,
+      "backbone_style_name": "tu_nhien",
+      "use_ref_codes": true,
+      "prosodic_ref_key": "canonical",
+      "sampling": {
+        "temperature": 0.82,
+        "top_k": 30,
+        "top_p": 0.95,
+        "repetition_penalty": 1.18,
+        "repetition_window": 64
+      },
+      "chunking": {
+        "target_chars": 140,
+        "max_chars": 200,
+        "min_chars": 16,
+        "merge_short_hooks": true
+      },
+      "pauses_ms": {
+        "phrase": 80,
+        "clause": 145,
+        "sentence": 250,
+        "dramatic_reveal": 380,
+        "paragraph": 500,
+        "explicit_pause": 360
+      },
+      "mastering": {
+        "preset": "natural_conversational",
+        "hpf_hz": 75.0,
+        "warmth_db": 0.4,
+        "presence_db": 0.8,
+        "deess_threshold_dbfs": -25.5,
+        "deess_max_cut_db": 2.0,
+        "comp_ratio": 1.70,
+        "comp_threshold_dbfs": -23.0,
+        "target_lufs": -16.0,
+        "true_peak_ceiling_dbtp": -1.5
+      }
+    },
+    "genz": {
+      "description": "Energetic, witty, punchy Gen Z narration with brisk setup-to-punchline comic timing.",
+      "backbone_style_token_id": 16,
+      "backbone_style_name": "tu_nhien",
+      "use_ref_codes": true,
+      "prosodic_ref_key": "canonical",
+      "sampling": {
+        "temperature": 0.85,
+        "top_k": 32,
+        "top_p": 0.95,
+        "repetition_penalty": 1.20,
+        "repetition_window": 64
+      },
+      "chunking": {
+        "target_chars": 125,
+        "max_chars": 185,
+        "min_chars": 14,
+        "merge_short_hooks": false
+      },
+      "pauses_ms": {
+        "phrase": 70,
+        "clause": 125,
+        "sentence": 215,
+        "dramatic_reveal": 360,
+        "paragraph": 450,
+        "explicit_pause": 340
+      },
+      "mastering": {
+        "preset": "crisp_genz",
+        "hpf_hz": 80.0,
+        "warmth_db": 0.3,
+        "presence_db": 1.1,
+        "deess_threshold_dbfs": -25.0,
+        "deess_max_cut_db": 2.4,
+        "comp_ratio": 1.85,
+        "comp_threshold_dbfs": -22.5,
+        "target_lufs": -16.0,
+        "true_peak_ceiling_dbtp": -1.5
+      }
+    },
+    "news": {
+      "description": "Clear, confident, articulate broadcast delivery with steady cadence and high intelligibility.",
+      "backbone_style_token_id": 17,
+      "backbone_style_name": "tin_tuc",
+      "use_ref_codes": true,
+      "prosodic_ref_key": "canonical",
+      "sampling": {
+        "temperature": 0.72,
+        "top_k": 22,
+        "top_p": 0.92,
+        "repetition_penalty": 1.20,
+        "repetition_window": 64
+      },
+      "chunking": {
+        "target_chars": 150,
+        "max_chars": 210,
+        "min_chars": 20,
+        "merge_short_hooks": false
+      },
+      "pauses_ms": {
+        "phrase": 85,
+        "clause": 160,
+        "sentence": 280,
+        "dramatic_reveal": 400,
+        "paragraph": 540,
+        "explicit_pause": 380
+      },
+      "mastering": {
+        "preset": "broadcast_news",
+        "hpf_hz": 80.0,
+        "warmth_db": 0.2,
+        "presence_db": 1.2,
+        "deess_threshold_dbfs": -24.5,
+        "deess_max_cut_db": 2.5,
+        "comp_ratio": 1.95,
+        "comp_threshold_dbfs": -22.0,
+        "target_lufs": -16.0,
+        "true_peak_ceiling_dbtp": -1.5
+      }
+    },
+    "dramatic": {
+      "description": "Controlled emotional intensity, deeper storytelling resonance, and purposeful pre-reveal tension pauses.",
+      "backbone_style_token_id": 18,
+      "backbone_style_name": "doc_truyen",
+      "use_ref_codes": true,
+      "prosodic_ref_key": "canonical",
+      "sampling": {
+        "temperature": 0.81,
+        "top_k": 28,
+        "top_p": 0.94,
+        "repetition_penalty": 1.18,
+        "repetition_window": 64
+      },
+      "chunking": {
+        "target_chars": 145,
+        "max_chars": 205,
+        "min_chars": 16,
+        "merge_short_hooks": false
+      },
+      "pauses_ms": {
+        "phrase": 110,
+        "clause": 210,
+        "sentence": 360,
+        "dramatic_reveal": 560,
+        "paragraph": 720,
+        "explicit_pause": 500
+      },
+      "mastering": {
+        "preset": "cinematic_dramatic",
+        "hpf_hz": 70.0,
+        "warmth_db": 1.1,
+        "presence_db": 0.8,
+        "deess_threshold_dbfs": -25.0,
+        "deess_max_cut_db": 2.2,
+        "comp_ratio": 1.65,
+        "comp_threshold_dbfs": -23.5,
+        "target_lufs": -16.0,
+        "true_peak_ceiling_dbtp": -1.5
+      }
+    },
+    "documentary": {
+      "description": "Calm, authoritative, immersive documentary narration with measured rhythm and long-form consistency.",
+      "backbone_style_token_id": 17,
+      "backbone_style_name": "tin_tuc",
+      "use_ref_codes": true,
+      "prosodic_ref_key": "canonical",
+      "sampling": {
+        "temperature": 0.74,
+        "top_k": 24,
+        "top_p": 0.92,
+        "repetition_penalty": 1.18,
+        "repetition_window": 64
+      },
+      "chunking": {
+        "target_chars": 165,
+        "max_chars": 225,
+        "min_chars": 22,
+        "merge_short_hooks": false
+      },
+      "pauses_ms": {
+        "phrase": 105,
+        "clause": 195,
+        "sentence": 350,
+        "dramatic_reveal": 500,
+        "paragraph": 680,
+        "explicit_pause": 460
+      },
+      "mastering": {
+        "preset": "documentary_clean",
+        "hpf_hz": 72.0,
+        "warmth_db": 0.8,
+        "presence_db": 0.7,
+        "deess_threshold_dbfs": -25.0,
+        "deess_max_cut_db": 2.0,
+        "comp_ratio": 1.75,
+        "comp_threshold_dbfs": -23.0,
+        "target_lufs": -16.0,
+        "true_peak_ceiling_dbtp": -1.5
+      }
+    },
+    "mystery": {
+      "description": "Suspenseful, inquisitive pacing with elongated ellipsis beats and hushed dramatic reveals.",
+      "backbone_style_token_id": 18,
+      "backbone_style_name": "doc_truyen",
+      "use_ref_codes": true,
+      "prosodic_ref_key": "canonical",
+      "sampling": {
+        "temperature": 0.78,
+        "top_k": 26,
+        "top_p": 0.93,
+        "repetition_penalty": 1.18,
+        "repetition_window": 64
+      },
+      "chunking": {
+        "target_chars": 130,
+        "max_chars": 190,
+        "min_chars": 12,
+        "merge_short_hooks": false
+      },
+      "pauses_ms": {
+        "phrase": 120,
+        "clause": 230,
+        "sentence": 390,
+        "dramatic_reveal": 620,
+        "paragraph": 760,
+        "explicit_pause": 540
+      },
+      "mastering": {
+        "preset": "mystery_intimate",
+        "hpf_hz": 68.0,
+        "warmth_db": 1.0,
+        "presence_db": 0.5,
+        "deess_threshold_dbfs": -25.5,
+        "deess_max_cut_db": 2.0,
+        "comp_ratio": 1.60,
+        "comp_threshold_dbfs": -24.0,
+        "target_lufs": -16.0,
+        "true_peak_ceiling_dbtp": -1.5
+      }
+    },
+    "viral_short": {
+      "description": "High-retention YouTube Shorts / Reels delivery with snappy opening hooks, zero dead air, and crisp punch.",
+      "backbone_style_token_id": 16,
+      "backbone_style_name": "tu_nhien",
+      "use_ref_codes": true,
+      "prosodic_ref_key": "canonical",
+      "sampling": {
+        "temperature": 0.84,
+        "top_k": 30,
+        "top_p": 0.95,
+        "repetition_penalty": 1.20,
+        "repetition_window": 64
+      },
+      "chunking": {
+        "target_chars": 120,
+        "max_chars": 180,
+        "min_chars": 14,
+        "merge_short_hooks": false
+      },
+      "pauses_ms": {
+        "phrase": 65,
+        "clause": 120,
+        "sentence": 200,
+        "dramatic_reveal": 360,
+        "paragraph": 420,
+        "explicit_pause": 320
+      },
+      "mastering": {
+        "preset": "viral_short_punch",
+        "hpf_hz": 80.0,
+        "warmth_db": 0.4,
+        "presence_db": 1.2,
+        "deess_threshold_dbfs": -24.5,
+        "deess_max_cut_db": 2.4,
+        "comp_ratio": 1.90,
+        "comp_threshold_dbfs": -22.0,
+        "target_lufs": -16.0,
+        "true_peak_ceiling_dbtp": -1.5
+      }
+    }
+  }
+}
