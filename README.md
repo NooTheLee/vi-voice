@@ -7,7 +7,7 @@ Chạy trên CPU, không cần GPU, không cần khóa API. Sau khi tải model 
 
 ## Cài đặt (một lần)
 
-Đã kiểm tra trên Windows 11, Python 3.13. Cần khoảng 2 GB ổ đĩa.
+Viết cho Windows, Python 3.13. Cần khoảng 2 GB ổ đĩa. Quy trình cài từ đầu dưới đây chưa được chạy thử trọn vẹn; gặp lỗi thì sửa và cập nhật README.
 
 ```powershell
 git clone https://github.com/NooTheLee/vi-voice.git
